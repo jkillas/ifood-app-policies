@@ -3,174 +3,479 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>iFoodBOT — Terms & Privacy</title>
+<title>iFoodBOT — Terms &amp; Privacy</title>
 <style>
   :root {
-    --bg: #ffffff;
+    --bg: #f6f6f7;
+    --card: #ffffff;
     --text: #1a1a1a;
-    --muted: #5a5a5a;
+    --muted: #5f6368;
     --accent: #d0342c;
-    --border: #e5e5e5;
+    --accent-soft: #fdecea;
+    --border: #e6e6e8;
+    --mod: #3b5bdb;
+    --mod-soft: #e8edff;
+    --opt: #8a5a00;
+    --opt-soft: #fff3d6;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #15181c;
+      --bg: #0f1114;
+      --card: #171a1f;
       --text: #eaeaea;
-      --muted: #a0a0a0;
+      --muted: #a3a8b0;
       --accent: #ff5c4d;
-      --border: #2a2e33;
+      --accent-soft: #2c1816;
+      --border: #2a2e34;
+      --mod: #9db0ff;
+      --mod-soft: #1c2340;
+      --opt: #ffcf70;
+      --opt-soft: #33280f;
     }
   }
   :root[data-theme="dark"] {
-    --bg: #15181c;
+    --bg: #0f1114;
+    --card: #171a1f;
     --text: #eaeaea;
-    --muted: #a0a0a0;
+    --muted: #a3a8b0;
     --accent: #ff5c4d;
-    --border: #2a2e33;
+    --accent-soft: #2c1816;
+    --border: #2a2e34;
+    --mod: #9db0ff;
+    --mod-soft: #1c2340;
+    --opt: #ffcf70;
+    --opt-soft: #33280f;
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
   body {
     background: var(--bg);
     color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     line-height: 1.6;
     margin: 0;
-    padding: 2rem 1.25rem calc(3rem + env(safe-area-inset-bottom, 0px));
-    padding-top: calc(2rem + env(safe-area-inset-top, 0px));
+    padding-bottom: calc(3rem + env(safe-area-inset-bottom, 0px));
   }
-  .wrap { max-width: 720px; margin: 0 auto; }
-  h1 { font-size: 1.5rem; margin-bottom: 0.25rem; }
-  h2 {
-    font-size: 1.15rem;
-    margin-top: 2.5rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--border);
-    color: var(--accent);
+  a { color: var(--accent); }
+  .topbar {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding-top: env(safe-area-inset-top, 0px);
   }
-  p, li { color: var(--text); }
-  .muted { color: var(--muted); font-size: 0.9rem; }
-  ul { padding-left: 1.2rem; }
-  nav {
-    display: flex;
-    gap: 1rem;
-    margin: 1rem 0 2rem;
-    font-size: 0.9rem;
+  .topbar-in {
+    max-width: 780px; margin: 0 auto; padding: 0.7rem 1.25rem;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
   }
-  nav a { color: var(--accent); text-decoration: none; }
-  nav a:hover { text-decoration: underline; }
+  .brand { font-weight: 700; color: var(--text); text-decoration: none; }
+  .brand span { color: var(--accent); }
+  .topbar nav { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .topbar nav a {
+    font-size: 0.85rem; text-decoration: none; color: var(--text);
+    padding: 0.3rem 0.7rem; border-radius: 999px; border: 1px solid var(--border); background: var(--card);
+  }
+  .topbar nav a:hover { border-color: var(--accent); color: var(--accent); }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 0 1.25rem; }
+  header.hero { padding: 2.2rem 0 1rem; }
+  h1 { font-size: 1.75rem; line-height: 1.25; margin: 0 0 0.4rem; }
+  .lead { color: var(--muted); margin: 0 0 0.8rem; }
+  .pill {
+    display: inline-block; font-size: 0.8rem; font-weight: 600;
+    padding: 0.2rem 0.65rem; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent);
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 1.25rem 1.35rem; margin: 1rem 0;
+  }
+  .glance { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.75rem; margin-top: 0.75rem; }
+  .glance div {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+    padding: 0.8rem 0.9rem; font-size: 0.9rem;
+  }
+  .glance b { display: block; color: var(--accent); margin-bottom: 0.15rem; }
+  .toc { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .toc h2 { font-size: 1rem; margin: 0 0 0.4rem; border: 0; padding: 0; }
+  .toc ol { margin: 0; padding-left: 1.2rem; font-size: 0.9rem; }
+  .toc a { text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  section.doc { margin-top: 2.5rem; }
+  .doc-head { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.25rem; }
+  .doc-head .num {
+    flex: 0 0 auto; width: 2.2rem; height: 2.2rem; border-radius: 10px;
+    display: grid; place-items: center; font-weight: 700;
+    background: var(--accent); color: #fff;
+  }
+  h2 { font-size: 1.4rem; margin: 0; }
+  h3 { font-size: 1.02rem; margin: 0 0 0.6rem; color: var(--accent); }
+  .group-label {
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--muted); margin: 1.8rem 0 0.4rem;
+  }
+  .block {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 1.1rem 1.35rem; margin: 0.75rem 0;
+  }
+  .block p { margin: 0 0 0.6rem; }
+  .sub { color: var(--muted); font-size: 0.9rem; }
+  ul.list { list-style: none; margin: 0; padding: 0; }
+  ul.list li { position: relative; padding-left: 1.1rem; margin: 0.55rem 0; }
+  ul.list li::before {
+    content: ""; position: absolute; left: 0; top: 0.65em;
+    width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+  }
+  .tag {
+    display: inline-block; font-size: 0.7rem; font-weight: 700; line-height: 1.5;
+    padding: 0 0.5rem; border-radius: 999px; margin-right: 0.4rem; vertical-align: 0.1em;
+  }
+  .tag.mod { background: var(--mod-soft); color: var(--mod); }
+  .tag.opt { background: var(--opt-soft); color: var(--opt); }
+  .callout {
+    border-left: 3px solid var(--accent); background: var(--accent-soft);
+    padding: 0.6rem 0.9rem; border-radius: 0 10px 10px 0; margin: 0.8rem 0 0 !important;
+    font-weight: 600;
+  }
+  .vendor-head { margin-bottom: 0.4rem; }
+  .muted { color: var(--muted); }
+  .ret-group { margin: 0.4rem 0 1.1rem; }
+  .ret-group:last-child { margin-bottom: 0; }
+  .ret-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.3rem; }
+  .ret-row {
+    display: grid; grid-template-columns: 1fr 40%; gap: 1rem;
+    padding: 0.5rem 0; border-top: 1px solid var(--border); font-size: 0.92rem;
+  }
+  .ret-when { color: var(--muted); }
+  .legend { font-size: 0.85rem; color: var(--muted); margin: 0.5rem 0 0; }
+  footer { margin-top: 2.5rem; text-align: center; color: var(--muted); font-size: 0.85rem; }
+  .top { display: inline-block; margin-top: 0.5rem; font-size: 0.85rem; text-decoration: none; }
+  @media (max-width: 600px) {
+    h1 { font-size: 1.45rem; }
+    .toc { grid-template-columns: 1fr; }
+    .ret-row { grid-template-columns: 1fr; gap: 0.1rem; }
+    .brand { display: none; }
+    .topbar-in { justify-content: center; }
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>iFoodBOT — Legal documents</h1>
-  <p class="muted">Moderation and community app for r/ifood. Last updated: December 2026.</p>
-  <nav>
-    <a href="#terms">Terms and Conditions</a>
-    <a href="#privacy">Privacy Policy</a>
-  </nav>
+<div class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#top">iFood<span>BOT</span></a>
+    <nav>
+      <a href="#terms">Terms</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</div>
+<div class="wrap" id="top">
+  <header class="hero">
+    <h1>iFoodBOT — Legal documents</h1>
+    <p class="lead">Moderation and community app for r/ifood.</p>
+    <span class="pill">Last updated: December 2026</span>
+  </header>
 
-  <h2 id="terms">Terms and Conditions</h2>
-  <p>iFoodBOT is a moderation and community app built for the r/ifood subreddit, running on Reddit Inc.'s Devvit platform.</p>
-  <ul>
-    <li>The app is provided "as is", with no guarantee of uninterrupted operation.</li>
-    <li>The app takes moderation actions (removal, reports for review, temporarily locking a post's comments, flair updates, notifications) based on rules configured by the subreddit's moderators and on automated analysis, including third-party artificial intelligence.</li>
-    <li>Moderators configure these rules in a moderation center inside the app. Rules can look at, for example, links, repeated text, recurring topics, the author's public activity on Reddit and an AI review of the subreddit rules. A rule can run in test mode, in which it only records what it would have done, without acting. During an attack or a wave of spam, moderators can turn on a temporary "storm mode", in which contributions from very new accounts or accounts with very little karma in the subreddit are removed, and can apply Reddit's Crowd Control to a post. Moderators can also remove or lock a whole conversation (a comment and every reply below it, or all comments of a post) in one action; the app does it in the background and the action can be undone for 7 days.</li>
-    <li>Automated decisions may contain errors. The subreddit's moderators retain final authority to review, reverse, or adjust any action taken by the app.</li>
-    <li>The app also offers community features: karma and rank badges, a leaderboard, weekly missions, participation streaks, achievements, trophies, weekly highlights, member profiles with optional customization, a weekly question, a weekly duel (votes and predictions), polls in several formats created by the moderators (single or multiple choice, rating, quiz, prediction, ranking, survey, collaborative polls in which members suggest the options, and knockout brackets), ideas that members can send for the weekly question and the weekly duel, a participation radar that suggests posts where a reply could help, and an in-app notifications tab. Prizes in these features, such as bonus karma, trophies, achievements or profile customization items, are recognition for taking part in r/ifood only. They have no monetary value, cannot be exchanged for anything outside the community, and may be changed, adjusted, granted, revoked or reset by the moderators or by updates to the app.</li>
-    <li>Some prizes follow fixed rules. A weekly question can give a prize to members who commented on it while it was open (only the first comment of the week counts, and only if it was not removed) and to the author of the most voted comment at closing; prizes are given when the question closes. A poll can give up to 4 prizes, for example for taking part, for a correct answer or for reaching a community goal, with at most 20 bonus karma per member in each poll; they are given a few minutes after the poll ends or its result is set. Moderators (in r/ifood) and members who left the community features do not receive these prizes. Taking part in a poll counts once per poll, whatever the format. Weekly missions tied to an event (the weekly duel, the weekly question or a poll) only count in a week in which that event happens; otherwise the mission is left out and does not count toward the streak.</li>
-    <li>The app publishes posts and comments from its own account, for example the weekly question, the weekly duel, polls and a comment with each poll's result, welcome comments, a notice when a post's comments are locked, and a reply with a link to an earlier post when a post repeats a recent topic. Moderators can also write a comment that is published from the app's account, so the moderator's name is not shown; the text is written by that moderator, and the moderation log records who wrote it.</li>
-    <li>Attempts to manipulate these features, for example through fake or automated activity, may lead to removal of the related recognition and to moderation action under the subreddit rules.</li>
-    <li>Participation in the community features is optional. Members can leave them, and delete the data the app holds about them, at any time in the app's Options tab.</li>
-    <li>Use of the app is also subject to Reddit's Terms of Service and the Devvit platform's policies.</li>
-    <li>The developer may update or discontinue app features at any time.</li>
-  </ul>
+  <div class="card">
+    <strong>In short</strong>
+    <div class="glance">
+      <div><b>Runs on Reddit</b>Built on Reddit's Devvit platform. Data is stored on Devvit's own infrastructure.</div>
+      <div><b>Nothing is sold</b>No data is sold or shared with advertisers.</div>
+      <div><b>Text only to the AI</b>Some text goes to Google Gemini for analysis. No usernames are sent.</div>
+      <div><b>You decide</b>Leave the community features or delete your data in Options &gt; My data.</div>
+    </div>
+  </div>
 
-  <h2 id="privacy">Privacy Policy</h2>
-  <p>This policy describes how iFoodBOT handles data while operating on the r/ifood subreddit.</p>
+  <div class="card toc">
+    <div>
+      <h2>Terms and Conditions</h2>
+      <ol>
+        <li><a href="#t-general">About the app</a></li>
+        <li><a href="#t-moderation">Moderation</a></li>
+        <li><a href="#t-community">Community features</a></li>
+        <li><a href="#t-team">Team events</a></li>
+        <li><a href="#t-participation">Your participation</a></li>
+      </ol>
+    </div>
+    <div>
+      <h2>Privacy Policy</h2>
+      <ol>
+        <li><a href="#data">Data processed</a></li>
+        <li><a href="#use">How data is used</a></li>
+        <li><a href="#visibility">Who can see what</a></li>
+        <li><a href="#choices">Your choices</a></li>
+        <li><a href="#third-party">Third-party sharing</a></li>
+        <li><a href="#retention">Retention</a></li>
+        <li><a href="#deleting">Deleting data</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ol>
+    </div>
+  </div>
 
-  <p><strong>Data processed:</strong></p>
-  <ul>
-    <li>Public content of posts and comments (title, body text, flair) submitted to the subreddit where the app is installed.</li>
-    <li>Public account identifiers (username, user ID, avatar image address) associated with that content.</li>
-    <li>Public metadata such as report counts, votes on posts and comments, and subreddit-specific karma.</li>
-    <li>Whether the account has a verified email address (used only to enforce a subreddit anti-spam rule; the email address itself is never accessed).</li>
-    <li>The user's current subreddit flair text, used to choose and apply a karma-based rank badge.</li>
-    <li>Participation records created by the app, kept per account: bonus karma and its history, thanks given and received, counts of posts and comments, the highest score of the member's posts, weekly question participation (weeks answered, longest run of weeks and times the member had the top answer), Sunday Meme participation (memes posted and longest run of Sundays), the number of polls answered and of correct quiz answers, the number of the member's ideas approved by the moderators, mission progress, participation streak, achievements and trophies, weekly highlights, a list of recent activity (which can include the question of a poll the member answered and its format), the time the member last opened their notifications, the history of the member's votes and predictions in weekly duels, and the member's own settings (opt-outs, profile privacy, profile customization such as card background, texture, avatar border and background, showcase frame, seal and name effect, and display preferences such as the pinned trophy showcase and whether the participation radar card is kept open). For moderators, it also keeps which area and sections of the moderation tab were open, so the tab reopens where they left it.</li>
-    <li>Poll answers, kept per poll: what each member answered (the options chosen, a rating, a ranking, a quiz answer or a prediction) and the member's flair group at that moment, the answers of a survey the member has not sent yet, the time the member started a timed quiz (used to check the time limit), the member's votes in each match of a knockout bracket, the options a member suggested in a collaborative poll (the text and the username of the member who suggested it) and how many suggestions the member sent, which poll prizes each member qualified for and received, and a list of the bonus karma and items the member won in polls, shown in the member's notifications. A mark that a member took part in a poll, used to count each poll only once, and the time of that first answer are kept for 120 days. The app also keeps totals per option and per flair group and counts of new answers per hour, without usernames.</li>
-    <li>Opinion compass records, kept per account for members who take part in the community features: for each week, how many of the member's answers were with the majority, close to it or in the minority when the poll closed (never the option chosen), the poll formats answered, how many polls were answered, how many quizzes were answered and right, how many collaborative poll suggestions were sent and won, the polls still waiting for a result, the run of weeks with at least one poll answered and the longest run. Only the last 5 weeks are kept. A history line per poll (the poll, the time of the answer and the same majority, close or minority mark) is kept for 30 days. The app also counts, without usernames, how many polls closed in each week and which weeks had a poll open.</li>
-    <li>Weekly question prizes: for each week, the username of each member who commented on the weekly question and the ID of that member's first comment, and which prizes were given. They are used only to give the prizes and to check that the comment was not removed, and are deleted after 120 days.</li>
-    <li>Content prepared by moderators: drafts, scheduled items, templates and saved weekly questions, duels and polls, with the username of the moderator who created or saved them and the time.</li>
-    <li>Short-lived records kept for the participation radar: for recent posts, the number of replies, the usernames of the accounts that replied, short excerpts of a few replies, and the answer given by the AI provider. They are used to suggest posts to members and to avoid suggesting a post a member has already replied to.</li>
-    <li>Radar preferences, kept per account for members who take part in the community features: the topics the member chose to follow, and weekly counters of the member's own posts and comments by topic (the topic comes from the post's flair). They also include, for a few days, the posts the member hid in the radar, the thumbs up or down the member gave to a suggested post (kept as the post ID and the time, and as counts per topic), and the posts the member opened through the radar (post ID, title, link and the time it was opened, kept up to 4 days and used only to list the posts that await the member's rating; opening a post does not change the suggestions, only the rating does). They are only choices and counts, never the text of a post or comment. They are not shown on the public profile.</li>
-    <li>Member of the Week shortlists, kept for 8 weeks and visible only to moderators: the usernames of the few members suggested for the week and the activity counts used to rank them (including the weekly question, duel and polls they took part in and the weekly missions they completed).</li>
-    <li>Examples corrected by moderators for the participation radar: the title of a post and the correction chosen by a moderator, without usernames, kept for 30 days.</li>
-    <li>Participation radar results, visible only to moderators: for each help post the radar listed, the time it was listed, its state and number of replies at that moment, its topic, when the first new reply arrived, whether it was answered, how many times it was opened through the radar, the thumbs up and down it received and how many members opened it through the radar and then commented. These are times and counts, without usernames or text, kept for 30 days per post and as weekly totals for 13 weeks. To count each member only once per post, the app marks that post in the member's own Radar preferences (see above), for up to 4 days.</li>
-    <li>Radar settings and weekly review, visible only to moderators: the radar values the moderators changed (for example, how many hours a help post waits before it is listed) and the last 20 changes, and each week a short review written by an AI model from the radar's numbers, with suggestions and what the moderators did with each one (with the moderator's username). The review is kept for 8 weeks.</li>
-    <li>Suggestions of themes for the weekly question and the weekly duel, visible only to moderators: questions and duel sides suggested by an AI model each week, with a short reason, kept for 8 weeks. They are only suggestions: a moderator decides whether to use and edit them.</li>
-    <li>Ideas sent by members for the weekly question, the weekly duel or a poll: the text of the idea (for a poll, the question and up to 4 suggested options) and the username of the member who sent it. They are visible only to the member who sent them and to the moderators, who can approve, use or refuse them. An approved idea may receive a prize.</li>
-    <li>Moderation log, visible only to moderators: what each moderator did in the app's moderation panel (for example, adjusting bonus karma, granting a trophy or creating an achievement), with the moderator's username, the time and a short description that can include the username of the member involved. It is kept for 90 days.</li>
-    <li>Account checks: once a day the app looks up, in small batches, whether the usernames it has stored still exist on Reddit. Only the public lookup result and the date it was first missing are kept.</li>
-    <li>Participation days, kept per account for members who take part in the community features: which kinds of participation (comment, post, duel vote or prediction, weekly question answer, poll answer, thanks given, Sunday Meme) happened in which hours of which day, in Brasília time. Never text, links or post IDs. They are used only to award event achievements created by the moderators.</li>
-    <li>Moderation queue, visible only to moderators: each automatic removal or report made by the app's rules, with the post or comment ID, the rule, the reason, the author's username, an excerpt of up to 140 characters, a link, and how and by which moderator it was reviewed. It is kept for 30 days (up to 2,000 entries). Rules in test mode keep the same kind of record of what they would have done, also for 30 days.</li>
-    <li>Moderation records per account, visible only to moderators: strikes (date, reason, the rule involved, the related post or comment and, when given or removed by hand, the moderator), the observation list (accounts whose posts and comments get stricter checks for a period) and the trusted list (accounts that skip some checks), each with the period, the moderator and the reason. A dismissed suggestion to add someone to the trusted list is remembered for 90 days.</li>
-    <li>Repeated text checks: a fingerprint of the text of posts and comments (never the text itself) with the usernames that used it, kept for about 2 hours to detect the same text from several accounts and for 2 days per account to detect the same person repeating it.</li>
-    <li>Author history, only when moderators turn this rule on: the app reads the author's most recent public posts and comments across Reddit (up to 100) and keeps, for 1 hour, only a summary (the IDs of those items, the subreddits where they were posted and the website domain of links in posts), never their text. It also counts how many of these reads happen per day, without usernames.</li>
-    <li>Repeated links, only when moderators turn this rule on: a fingerprint of each link posted (never the link itself) and the ID of the first post that shared it, kept for 30 days.</li>
-    <li>Storm mode signals: for about 15 minutes, the usernames of accounts without any record in the app that comment on a post, used only to warn moderators of a possible coordinated attack. Recurring topics: the titles and links of recent posts, without usernames, kept for 7 days to point to the earlier post on the same topic.</li>
-    <li>Conversation cleanups: for 8 days, the IDs of the comments a moderator removed or locked in one action, whether each comment was already removed, locked or written by a moderator, the post title or a short excerpt (up to 80 characters) of the comment the cleanup started from, the moderator who asked, the optional reason they wrote and, for comments that were waiting in the moderation queue, that queue entry, so the action can be followed and undone. A cleanup that was only previewed and not confirmed is deleted after 1 hour.</li>
-    <li>Examples for the AI review, chosen by moderators: the text of a post or comment (without username), the rule involved and whether it breaks the rule. They are kept until a moderator deletes them.</li>
-  </ul>
+  <section class="doc" id="terms">
+    <div class="doc-head"><div class="num">1</div><h2>Terms and Conditions</h2></div>
+    <div class="block" id="t-general">
+      <h3>About the app</h3>
+      <p>iFoodBOT is a moderation and community app built for the r/ifood subreddit, running on Reddit Inc.'s Devvit platform.</p>
+      <ul class="list">
+        <li>The app is provided "as is", with no guarantee of uninterrupted operation.</li>
+        <li>Use of the app is also subject to Reddit's Terms of Service and the Devvit platform's policies.</li>
+        <li>The developer may update or discontinue app features at any time.</li>
+      </ul>
+    </div>
+    <div class="block" id="t-moderation">
+      <h3>Moderation</h3>
+      <ul class="list">
+        <li>The app takes moderation actions (removal, reports for review, temporarily locking a post's comments, flair updates, notifications) based on rules configured by the subreddit's moderators and on automated analysis, including third-party artificial intelligence.</li>
+        <li>Moderators configure these rules in a moderation center inside the app. Rules can look at, for example, links, repeated text, recurring topics, the author's public activity on Reddit and an AI review of the subreddit rules. A rule can run in test mode, in which it only records what it would have done, without acting. During an attack or a wave of spam, moderators can turn on a temporary "storm mode", in which contributions from very new accounts or accounts with very little karma in the subreddit are removed, and can apply Reddit's Crowd Control to a post. Moderators can also remove or lock a whole conversation (a comment and every reply below it, or all comments of a post) in one action; the app does it in the background and the action can be undone for 7 days.</li>
+        <li>Automated decisions may contain errors. The subreddit's moderators retain final authority to review, reverse, or adjust any action taken by the app.</li>
+      </ul>
+    </div>
+    <div class="block" id="t-community">
+      <h3>Community features</h3>
+      <ul class="list">
+        <li>The app also offers community features: karma and rank badges, a leaderboard, weekly missions, participation streaks, achievements, trophies, weekly highlights, member profiles with optional customization, a weekly question, a weekly duel (votes and predictions), polls in several formats created by the moderators (single or multiple choice, rating, quiz, prediction, ranking, survey, collaborative polls in which members suggest the options, and knockout brackets), ideas that members can send for the weekly question and the weekly duel, team events in which the four flair groups (Entregão, Pidão, Chefzão and members without a group flair) work together (Team Missions and Team Alliance), a participation radar that suggests posts where a reply could help, and an in-app notifications tab. Prizes in these features, such as bonus karma, trophies, achievements or profile customization items, are recognition for taking part in r/ifood only. They have no monetary value, cannot be exchanged for anything outside the community, and may be changed, adjusted, granted, revoked or reset by the moderators or by updates to the app.</li>
+        <li>Some prizes follow fixed rules. A weekly question can give a prize to members who commented on it while it was open (only the first comment of the week counts, and only if it was not removed) and to the author of the most voted comment at closing; prizes are given when the question closes. A poll can give up to 4 prizes, for example for taking part, for a correct answer or for reaching a community goal, with at most 20 bonus karma per member in each poll; they are given a few minutes after the poll ends or its result is set. Moderators (in r/ifood) and members who left the community features do not receive these prizes. Taking part in a poll counts once per poll, whatever the format. Weekly missions tied to an event (the weekly duel, the weekly question or a poll) only count in a week in which that event happens; otherwise the mission is left out and does not count toward the streak.</li>
+        <li>The app publishes posts and comments from its own account, for example the weekly question, the weekly duel, polls and a comment with each poll's result, welcome comments, a notice when a post's comments are locked, and a reply with a link to an earlier post when a post repeats a recent topic. Moderators can also write a comment that is published from the app's account, so the moderator's name is not shown; the text is written by that moderator, and the moderation log records who wrote it.</li>
+        <li>Attempts to manipulate these features, for example through fake or automated activity, may lead to removal of the related recognition and to moderation action under the subreddit rules.</li>
+      </ul>
+    </div>
+    <div class="block" id="t-team">
+      <h3>Team events</h3>
+      <ul class="list">
+        <li>Team events are created by the moderators, one at a time, for a set period (at most 14 days). A member's team is the flair group they had at their first activity in the event and does not change until it ends. Only the activities the moderators chose count (weekly duel votes, poll answers, the weekly question and weekly missions), and only while the event is open. Each team's goal is fixed when the event starts, in proportion to how many members of that team took part in duels and polls in the previous 4 weeks (at least 5), and moderators can adjust it. In Team Missions, the prize goes to the members who took part in a team that reached its goals, with an extra prize for the first team to finish. In the Team Alliance, each team has its own task: members who did their team's task share the team prize when the team reaches its goal, everyone who did their task gets the alliance prize when all four teams reach theirs, and a member whose team already reached its goal can support another team. Moderators (in r/ifood) and members who left the community features do not take part.</li>
+      </ul>
+    </div>
+    <div class="block" id="t-participation">
+      <h3>Your participation</h3>
+      <ul class="list">
+        <li>Participation in the community features is optional. Members can leave them, and delete the data the app holds about them, at any time in the app's Options tab. After deleting their data, a member stays out of the community features (ranking, missions, streak, achievements, events and votes in weekly duels and polls) for 7 days, or until the end of an event they took part in that is still open, up to 14 days, and then comes back automatically, starting from zero. This keeps a deleted vote from being counted twice in the same event.</li>
+      </ul>
+    </div>
+    <a class="top" href="#top">↑ Back to top</a>
+  </section>
 
-  <p><strong>How data is used:</strong></p>
-  <ul>
-    <li>Posts and comments are sent to a third-party artificial intelligence provider (Google Gemini) to check compliance with the subreddit's rules. The text (for a comment, also the title of the post it was written on, only as context), the subreddit rules and removal reasons, notes written by moderators about post flairs and the examples chosen by moderators are included in the prompt; usernames are not. To detect recurring topics, the title of a new post may also be compared with the titles of the week's posts. Moderators can run the same checks on a post or comment to test the rules; this changes nothing on Reddit.</li>
-    <li>For the participation radar, the title and text of some recent posts and short excerpts of a few replies are also sent to Google Gemini, only to judge whether a post is asking for help and whether the question has already been answered. Usernames are not sent. The result only decides whether a post is suggested to members; the radar gives no karma and takes no moderation action.</li>
-    <li>Once a week, the participation radar's numbers (results per week, per topic and per starting state, corrections made by moderators, the number of AI requests per day and the current radar settings) are sent to Google Gemini to write a short review with suggestions. Only numbers are sent: no usernames, titles or text. Also once a week, the titles of the posts from the last 7 days and the weekly questions and duels already used are sent to Google Gemini to suggest new themes. Usernames are not sent. Moderators can ask for the review or the suggestions again at any time. The AI never changes a setting or publishes anything: moderators decide.</li>
-    <li>When choosing the Member of the Week, the app prepares a shortlist from members' activity during the week, and an AI model (Google Gemini) may help to break close ties: it receives activity counts and a few short excerpts of the tied members' comments from that week, with usernames replaced by letters. After choosing, a moderator can also ask the AI for a draft of the public reason: it receives the chosen member's activity counts and up to 3 of that member's comments from the week, without the username, and the moderator edits or discards the draft. The final choice and the reason are always decided by a moderator.</li>
-    <li>Poll answers are used to show the results, to give the poll's prizes and to count toward missions, streaks and achievements. They are also used to build the member's opinion compass in the Progress tab, which compares the member's answers with the final results. Polls do not use artificial intelligence.</li>
-    <li>The radar uses each member's Radar preferences only to order that member's own list: posts about followed topics, topics the member has recently posted or commented on, and (until the member follows something) the topic matching the member's rank flair rise within the list; topics with many thumbs down for that member rank lower; hidden posts and posts already opened through the radar do not appear in the sections for that member. Nothing is hidden because of it, and no preference is sent to Google. Members who left the community features get the list without personalization and no Radar preferences are recorded. In Options, members can clear their Radar preferences at any time.</li>
-    <li>Only text is analyzed, never images or video.</li>
-    <li>Strikes are stored per account, with the date and the reason. They count only for a period chosen by the moderators and then stay as history. Reaching a number of valid strikes can put the account on the observation list for a period or alert the moderators. The app never bans accounts on its own.</li>
-    <li>The author history, when turned on, is used only to look for signs of spam: activity in subreddits that the moderators listed as risky, most posts with links pointing to the same website as the current post, or an account with no activity at all. Repeated text and repeated links are used only to detect the same content being sent again.</li>
-    <li>Votes and predictions in weekly duels are stored per account to show results, award prizes and count toward missions, streaks and achievements. The side a member voted for is visible only to that member and to moderators with full permissions; other members see only totals and counts.</li>
-    <li>Subreddit-specific karma is read, together with bonus karma stored by the app, to compute the member's rank, update the flair, build the leaderboard and show progress in the app.</li>
-    <li>The app can write moderator notes on Reddit (about helpful members, for each strike, and notes that a moderator adds through the app) and send private messages or modmail to the moderators related to its features (for example, an alert when an automatic check fails, a slur is detected, a member reaches a number of strikes or a possible coordinated attack is detected, or a reminder to choose the Member of the Week). It does not send messages to members.</li>
-    <li>Everything is stored on Devvit's own infrastructure (Redis, managed by Reddit Inc.) for this installation.</li>
-    <li>No data is sold, shared with advertisers, or used for any purpose beyond moderating and running the community features of the subreddit.</li>
-  </ul>
+  <section class="doc" id="privacy">
+    <div class="doc-head"><div class="num">2</div><h2>Privacy Policy</h2></div>
+    <p class="muted">This policy describes how iFoodBOT handles data while operating on the r/ifood subreddit.</p>
+    <p class="legend"><span class="tag mod">Moderators only</span> visible only to moderators &nbsp; <span class="tag opt">Optional rule</span> only when moderators turn the rule on</p>
 
-  <p><strong>What other members and moderators can see:</strong></p>
-  <ul>
-    <li>Rankings and the leaderboard show username, rank and karma of participating members.</li>
-    <li>A member's profile in the app can be opened by other members. It shows rank, total karma, leaderboard position, participation streak, the progress on the current weekly missions and weekly duels (counts only, never the side voted), achievements, trophies, the pinned showcase, profile customization and weekly highlights. It also shows participation counts: posts, comments, total thanks received (never who thanked), the highest score of the member's posts, weekly question participation (weeks answered, longest run and times with the top answer), Sunday Meme participation (memes posted and longest run of Sundays) and the number of polls answered. Members can make their profile private in the Options tab; moderators can still view it.</li>
-    <li>The Member of the Week and the reason written by the moderators are visible to everyone. The shortlist and the activity counts behind it are visible only to moderators.</li>
-    <li>Polls show totals per option and, when a flair group has at least 3 answers, results per group. What each member answered is visible only to that member; moderators see totals. The opinion compass, the poll numbers and the poll history in the Progress tab are visible only to the member; moderators do not see them. In collaborative polls, the username of the member who suggested an option is visible to moderators while they review the suggestions and, once the option is accepted for voting, to everyone, next to the option and in the result comment.</li>
-    <li>The participation radar lists public posts only. It does not show other members which accounts replied to them or why a post was suggested.</li>
-    <li>The split between Reddit karma and bonus karma, the day-by-day activity history, who thanked the member, the member's ideas and the member's settings are visible only to the member and to the moderators.</li>
-    <li>Moderators can look up a member's progress and adjust, grant or revoke bonus karma, achievements, trophies and customization items. Moderators with full permissions can also see a member's duel history, including the side chosen, and a diagnostic view of the participation radar that shows which posts were suggested and why.</li>
-    <li>Participation radar results, the radar settings, the weekly review and the theme suggestions are visible only to moderators with full permissions, and only as totals: they do not show which members opened or commented on a post.</li>
-    <li>The moderation center (moderation queue, test-mode records, strikes, observation and trusted lists, rule settings and its numbers) is visible only to moderators, according to their Reddit moderator permissions.</li>
-    <li>Moderators do not take part in the rankings.</li>
-  </ul>
+    <div class="group-label" id="data">Data processed</div>
+    <div class="block" id="p-reddit">
+      <h3>Public Reddit data the app reads</h3>
+      <ul class="list">
+        <li>Public content of posts and comments (title, body text, flair) submitted to the subreddit where the app is installed.</li>
+        <li>Public account identifiers (username, user ID, avatar image address) associated with that content.</li>
+        <li>Public metadata such as report counts, votes on posts and comments, and subreddit-specific karma.</li>
+        <li>Whether the account has a verified email address (used only to enforce a subreddit anti-spam rule; the email address itself is never accessed).</li>
+        <li>The user's current subreddit flair text, used to choose and apply a karma-based rank badge.</li>
+      </ul>
+    </div>
+    <div class="block" id="p-community">
+      <h3>Community features</h3>
+      <ul class="list">
+        <li>Participation records created by the app, kept per account: bonus karma and its history, thanks given and received, counts of posts and comments, the highest score of the member's posts, weekly question participation (weeks answered, longest run of weeks and times the member had the top answer), Sunday Meme participation (memes posted and longest run of Sundays), the number of polls answered and of correct quiz answers, the number of the member's ideas approved by the moderators, mission progress, participation streak, achievements and trophies, weekly highlights, a list of recent activity (which can include the question of a poll the member answered and its format), the time the member last opened their notifications, the history of the member's votes and predictions in weekly duels, and the member's own settings (opt-outs, profile privacy, profile customization such as card background, texture, avatar border and background, showcase frame, seal and name effect, and display preferences such as the pinned trophy showcase and whether the participation radar card is kept open). For moderators, it also keeps which area and sections of the moderation tab were open, so the tab reopens where they left it.</li>
+        <li>Participation days, kept per account for members who take part in the community features: which kinds of participation (comment, post, duel vote or prediction, weekly question answer, poll answer, thanks given, Sunday Meme) happened in which hours of which day, in Brasília time. Never text, links or post IDs. They are used only to award event achievements created by the moderators.</li>
+        <li>Poll answers, kept per poll: what each member answered (the options chosen, a rating, a ranking, a quiz answer or a prediction) and the member's flair group at that moment, the answers of a survey the member has not sent yet, the time the member started a timed quiz (used to check the time limit), the member's votes in each match of a knockout bracket, the options a member suggested in a collaborative poll (the text and the username of the member who suggested it) and how many suggestions the member sent, which poll prizes each member qualified for and received, and a list of the bonus karma and items the member won in polls, shown in the member's notifications (when a new prize arrives for the same poll, the notification shows again with everything together). A mark that a member took part in a poll, used to count each poll only once, and the time of that first answer are kept for 120 days. The app also keeps totals per option and per flair group and counts of new answers per hour, without usernames.</li>
+        <li>Team event records, kept per event: the team (flair group) of each member who took part and when they joined, which activities counted for that member, the support a member gave to another team (and, in the Team Alliance, a support kept on hold until the member's own team reaches its goal), and the state of each member's prize delivery. Each team's totals have no usernames. For each week, the app also keeps the flair group of the members who answered the weekly question and of those who completed the weekly missions, used to compute the goals of future team events (kept for 400 days).</li>
+        <li>Prize items won in weekly duels and team events: the duel question or the event name and the items won, kept for 60 days and shown in the member's notifications. Bonus karma from these prizes appears only in the member's activity history.</li>
+        <li>Opinion compass records, kept per account for members who take part in the community features: for each week, how many of the member's answers were with the majority, close to it or in the minority when the poll closed (never the option chosen), the poll formats answered, how many polls were answered, how many quizzes were answered and right, how many collaborative poll suggestions were sent and won, the polls still waiting for a result, the run of weeks with at least one poll answered and the longest run. Only the last 5 weeks are kept. A history line per poll (the poll, the time of the answer and the same majority, close or minority mark) is kept for 30 days. The app also counts, without usernames, how many polls closed in each week and which weeks had a poll open.</li>
+        <li>Weekly question prizes: for each week, the username of each member who commented on the weekly question and the ID of that member's first comment, and which prizes were given. They are used only to give the prizes and to check that the comment was not removed, and are deleted after 120 days.</li>
+        <li>Ideas sent by members for the weekly question, the weekly duel or a poll: the text of the idea (for a poll, the question and up to 4 suggested options) and the username of the member who sent it. They are visible only to the member who sent them and to the moderators, who can approve, use or refuse them. An approved idea may receive a prize.</li>
+      </ul>
+    </div>
+    <div class="block" id="p-radar">
+      <h3>Participation radar</h3>
+      <ul class="list">
+        <li>Short-lived records kept for the participation radar: for recent posts, the number of replies, the usernames of the accounts that replied, short excerpts of a few replies, and the answer given by the AI provider. They are used to suggest posts to members and to avoid suggesting a post a member has already replied to.</li>
+        <li>Radar preferences, kept per account for members who take part in the community features: the topics the member chose to follow, and weekly counters of the member's own posts and comments by topic (the topic comes from the post's flair). They also include, for a few days, the posts the member hid in the radar, the thumbs up or down the member gave to a suggested post (kept as the post ID and the time, and as counts per topic), and the posts the member opened through the radar (post ID, title, link and the time it was opened, kept up to 4 days and used only to list the posts that await the member's rating; opening a post does not change the suggestions, only the rating does). They are only choices and counts, never the text of a post or comment. They are not shown on the public profile.</li>
+        <li>Examples corrected by moderators for the participation radar: the title of a post and the correction chosen by a moderator, without usernames, kept for 30 days.</li>
+        <li><span class="tag mod">Moderators only</span>Participation radar results, visible only to moderators: for each help post the radar listed, the time it was listed, its state and number of replies at that moment, its topic, when the first new reply arrived, whether it was answered, how many times it was opened through the radar, the thumbs up and down it received and how many members opened it through the radar and then commented. These are times and counts, without usernames or text, kept for 30 days per post and as weekly totals for 13 weeks. To count each member only once per post, the app marks that post in the member's own Radar preferences (see above), for up to 4 days.</li>
+        <li><span class="tag mod">Moderators only</span>Radar settings and weekly review, visible only to moderators: the radar values the moderators changed (for example, how many hours a help post waits before it is listed) and the last 20 changes, and each week a short review written by an AI model from the radar's numbers, with suggestions and what the moderators did with each one (with the moderator's username). The review is kept for 8 weeks.</li>
+      </ul>
+    </div>
+    <div class="block" id="p-modtools">
+      <h3>Moderator tools</h3>
+      <ul class="list">
+        <li>Content prepared by moderators: drafts, scheduled items, templates and saved weekly questions, duels and polls, with the username of the moderator who created or saved them and the time.</li>
+        <li><span class="tag mod">Moderators only</span>Member of the Week shortlists, kept for 8 weeks and visible only to moderators: the usernames of the few members suggested for the week and the activity counts used to rank them (including the weekly question, duel and polls they took part in and the weekly missions they completed).</li>
+        <li><span class="tag mod">Moderators only</span>Suggestions of themes for the weekly question and the weekly duel, visible only to moderators: questions and duel sides suggested by an AI model each week, with a short reason, kept for 8 weeks. They are only suggestions: a moderator decides whether to use and edit them.</li>
+        <li><span class="tag mod">Moderators only</span>Moderation log, visible only to moderators: what each moderator did in the app's moderation panel (for example, adjusting bonus karma, granting a trophy or creating an achievement), with the moderator's username, the time and a short description that can include the username of the member involved. It is kept for 90 days.</li>
+        <li><span class="tag mod">Moderators only</span>Moderation queue, visible only to moderators: each automatic removal or report made by the app's rules, with the post or comment ID, the rule, the reason, the author's username, an excerpt of up to 140 characters, a link, and how and by which moderator it was reviewed. It is kept for 30 days (up to 2,000 entries). Rules in test mode keep the same kind of record of what they would have done, also for 30 days.</li>
+        <li><span class="tag mod">Moderators only</span>Moderation records per account, visible only to moderators: strikes (date, reason, the rule involved, the related post or comment and, when given or removed by hand, the moderator), the observation list (accounts whose posts and comments get stricter checks for a period) and the trusted list (accounts that skip some checks), each with the period, the moderator and the reason. A dismissed suggestion to add someone to the trusted list is remembered for 90 days.</li>
+      </ul>
+    </div>
+    <div class="block" id="p-antispam">
+      <h3>Anti-spam checks</h3>
+      <ul class="list">
+        <li>Repeated text checks: a fingerprint of the text of posts and comments (never the text itself) with the usernames that used it, kept for about 2 hours to detect the same text from several accounts and for 2 days per account to detect the same person repeating it.</li>
+        <li><span class="tag opt">Optional rule</span>Author history, only when moderators turn this rule on: the app reads the author's most recent public posts and comments across Reddit (up to 100) and keeps, for 1 hour, only a summary (the IDs of those items, the subreddits where they were posted and the website domain of links in posts), never their text. It also counts how many of these reads happen per day, without usernames.</li>
+        <li><span class="tag opt">Optional rule</span>Repeated links, only when moderators turn this rule on: a fingerprint of each link posted (never the link itself) and the ID of the first post that shared it, kept for 30 days.</li>
+        <li>Storm mode signals: for about 15 minutes, the usernames of accounts without any record in the app that comment on a post, used only to warn moderators of a possible coordinated attack. Recurring topics: the titles and links of recent posts, without usernames, kept for 7 days to point to the earlier post on the same topic.</li>
+        <li>Conversation cleanups: for 8 days, the IDs of the comments a moderator removed or locked in one action, whether each comment was already removed, locked or written by a moderator, the post title or a short excerpt (up to 80 characters) of the comment the cleanup started from, the moderator who asked, the optional reason they wrote and, for comments that were waiting in the moderation queue, that queue entry, so the action can be followed and undone. A cleanup that was only previewed and not confirmed is deleted after 1 hour.</li>
+        <li>Examples for the AI review, chosen by moderators: the text of a post or comment (without username), the rule involved and whether it breaks the rule. They are kept until a moderator deletes them.</li>
+      </ul>
+    </div>
+    <div class="block" id="p-account">
+      <h3>Account status</h3>
+      <ul class="list">
+        <li>Account checks: once a day the app looks up, in small batches, whether the usernames it has stored still exist on Reddit. Only the public lookup result and the date it was first missing are kept.</li>
+        <li>After a member deletes their data: only the date until which the member stays out of the community features, stored with the username in lowercase, which deletes itself on that date.</li>
+      </ul>
+    </div>
 
-  <p><strong>Your choices:</strong> members can stop using the rank flair and/or leave the community features (ranking, missions, streak, achievements) at any time in the app's Options tab, and can make their profile private. In Options &gt; My data, a member can also delete the data the app holds about them (see "Deleting data" below).</p>
+    <div class="group-label" id="use">How data is used</div>
+    <div class="block" id="u-ai">
+      <h3>Automated review (AI)</h3>
+      <ul class="list">
+        <li>Posts and comments are sent to a third-party artificial intelligence provider (Google Gemini) to check compliance with the subreddit's rules. The text (for a comment, also the title of the post it was written on, only as context), the subreddit rules and removal reasons, notes written by moderators about post flairs and the examples chosen by moderators are included in the prompt; usernames are not. To detect recurring topics, the title of a new post may also be compared with the titles of the week's posts. Moderators can run the same checks on a post or comment to test the rules; this changes nothing on Reddit.</li>
+        <li>Only text is analyzed, never images or video.</li>
+        <li>For the participation radar, the title and text of some recent posts and short excerpts of a few replies are also sent to Google Gemini, only to judge whether a post is asking for help and whether the question has already been answered. Usernames are not sent. The result only decides whether a post is suggested to members; the radar gives no karma and takes no moderation action.</li>
+        <li>Once a week, the participation radar's numbers (results per week, per topic and per starting state, corrections made by moderators, the number of AI requests per day and the current radar settings) are sent to Google Gemini to write a short review with suggestions. Only numbers are sent: no usernames, titles or text. Also once a week, the titles of the posts from the last 7 days and the weekly questions and duels already used are sent to Google Gemini to suggest new themes. Usernames are not sent. Moderators can ask for the review or the suggestions again at any time. The AI never changes a setting or publishes anything: moderators decide.</li>
+        <li>When choosing the Member of the Week, the app prepares a shortlist from members' activity during the week, and an AI model (Google Gemini) may help to break close ties: it receives activity counts and a few short excerpts of the tied members' comments from that week, with usernames replaced by letters. After choosing, a moderator can also ask the AI for a draft of the public reason: it receives the chosen member's activity counts and up to 3 of that member's comments from the week, without the username, and the moderator edits or discards the draft. The final choice and the reason are always decided by a moderator.</li>
+      </ul>
+    </div>
+    <div class="block" id="u-community">
+      <h3>Community features</h3>
+      <ul class="list">
+        <li>Team event records are used to count each team's progress, to give the event's prizes and to count toward achievements. The flair group of members in the previous weeks is used only to set each team's goal.</li>
+        <li>Poll answers are used to show the results, to give the poll's prizes and to count toward missions, streaks and achievements. They are also used to build the member's opinion compass in the Progress tab, which compares the member's answers with the final results. Polls do not use artificial intelligence.</li>
+        <li>Votes and predictions in weekly duels are stored per account to show results, award prizes and count toward missions, streaks and achievements. The side a member voted for is visible only to that member and to moderators with full permissions; other members see only totals and counts.</li>
+        <li>Subreddit-specific karma is read, together with bonus karma stored by the app, to compute the member's rank, update the flair, build the leaderboard and show progress in the app.</li>
+        <li>The radar uses each member's Radar preferences only to order that member's own list: posts about followed topics, topics the member has recently posted or commented on, and (until the member follows something) the topic matching the member's rank flair rise within the list; topics with many thumbs down for that member rank lower; hidden posts and posts already opened through the radar do not appear in the sections for that member. Nothing is hidden because of it, and no preference is sent to Google. Members who left the community features get the list without personalization and no Radar preferences are recorded. In Options, members can clear their Radar preferences at any time.</li>
+      </ul>
+    </div>
+    <div class="block" id="u-moderation">
+      <h3>Moderation records</h3>
+      <ul class="list">
+        <li>Strikes are stored per account, with the date and the reason. They count only for a period chosen by the moderators and then stay as history. Reaching a number of valid strikes can put the account on the observation list for a period or alert the moderators. The app never bans accounts on its own.</li>
+        <li>The author history, when turned on, is used only to look for signs of spam: activity in subreddits that the moderators listed as risky, most posts with links pointing to the same website as the current post, or an account with no activity at all. Repeated text and repeated links are used only to detect the same content being sent again.</li>
+        <li>The app can write moderator notes on Reddit (about helpful members, for each strike, and notes that a moderator adds through the app) and send private messages or modmail to the moderators related to its features (for example, an alert when an automatic check fails, a slur is detected, a member reaches a number of strikes or a possible coordinated attack is detected, or a reminder to choose the Member of the Week). It does not send messages to members.</li>
+      </ul>
+    </div>
+    <div class="block" id="u-storage">
+      <h3>Storage</h3>
+      <ul class="list">
+        <li>Everything is stored on Devvit's own infrastructure (Redis, managed by Reddit Inc.) for this installation.</li>
+      </ul>
+      <p class="callout">No data is sold, shared with advertisers, or used for any purpose beyond moderating and running the community features of the subreddit.</p>
+    </div>
 
-  <p><strong>Third-party sharing:</strong></p>
-  <ul>
-    <li>Google Gemini (Google LLC) &mdash; receives the text of analyzed posts and comments together with the subreddit rules, the moderators' notes and examples and, for recurring topics, the titles of recent posts; for the participation radar, the text of some recent posts and short excerpts of a few replies and, once a week, the radar's numbers; for theme suggestions, the titles of the week's posts and the weekly questions and duels already used; for comments, the title of the post as context; and, for the Member of the Week, short excerpts of tied members' comments or, when a moderator asks for a draft of the reason, up to 3 comments of the chosen member. No usernames are sent. Subject to Google's privacy policy.</li>
-  </ul>
+    <div class="group-label" id="visibility">What other members and moderators can see</div>
+    <div class="block" id="s-members">
+      <h3>Other members</h3>
+      <ul class="list">
+        <li>Rankings and the leaderboard show username, rank and karma of participating members.</li>
+        <li>A member's profile in the app can be opened by other members. It shows rank, total karma, leaderboard position, participation streak, the progress on the current weekly missions and weekly duels (counts only, never the side voted), achievements, trophies, the pinned showcase, profile customization and weekly highlights. It also shows participation counts: posts, comments, total thanks received (never who thanked), the highest score of the member's posts, weekly question participation (weeks answered, longest run and times with the top answer), Sunday Meme participation (memes posted and longest run of Sundays) and the number of polls answered. Members can make their profile private in the Options tab; moderators can still view it.</li>
+        <li><span class="tag mod">Moderators only</span>The Member of the Week and the reason written by the moderators are visible to everyone. The shortlist and the activity counts behind it are visible only to moderators.</li>
+        <li>Polls show totals per option and, when a flair group has at least 3 answers, results per group. What each member answered is visible only to that member; moderators see totals. The opinion compass, the poll numbers and the poll history in the Progress tab are visible only to the member; moderators do not see them. In collaborative polls, the username of the member who suggested an option is visible to moderators while they review the suggestions and, once the option is accepted for voting, to everyone, next to the option and in the result comment.</li>
+        <li>Team events show each team's totals (participants and progress) to everyone. Which members took part is not shown to other members; a member sees their own team, their own contribution and the support they gave.</li>
+        <li>The participation radar lists public posts only. It does not show other members which accounts replied to them or why a post was suggested.</li>
+        <li>The split between Reddit karma and bonus karma, the day-by-day activity history, who thanked the member, the member's ideas and the member's settings are visible only to the member and to the moderators.</li>
+        <li>Moderators do not take part in the rankings.</li>
+      </ul>
+    </div>
+    <div class="block" id="s-mods">
+      <h3>Moderators</h3>
+      <ul class="list">
+        <li>Moderators can look up a member's progress and adjust, grant or revoke bonus karma, achievements, trophies and customization items. Moderators with full permissions can also see a member's duel history, including the side chosen, and a diagnostic view of the participation radar that shows which posts were suggested and why.</li>
+        <li><span class="tag mod">Moderators only</span>Participation radar results, the radar settings, the weekly review and the theme suggestions are visible only to moderators with full permissions, and only as totals: they do not show which members opened or commented on a post.</li>
+        <li><span class="tag mod">Moderators only</span>The moderation center (moderation queue, test-mode records, strikes, observation and trusted lists, rule settings and its numbers) is visible only to moderators, according to their Reddit moderator permissions.</li>
+      </ul>
+    </div>
 
-  <p><strong>Retention:</strong> records about members (bonus karma, counters, achievements, trophies, mission progress, duel history, poll answers, the member's settings and similar records) have no automatic expiry. They remain stored while the app is installed on the subreddit and the account exists, until the member deletes them or the account is deleted as described below. Hidden posts, thumbs up or down and posts opened through the radar are kept for about 4 days per post. Radar topic counters stop weighing after about 60 days and the oldest weeks are deleted as new activity is recorded. Records that only matter for a limited window expire automatically: daily karma snapshots used to show recent progress (about 45 days; only the latest 35 are used), the list of recent activity (35 days), poll participation marks, poll answer times and weekly question prize records (120 days), opinion compass weeks (5 weeks) and the poll history (30 days), participation radar copies of posts and replies (3 to 4 days), radar examples corrected by moderators (30 days), participation radar results (30 days per post, 13 weeks as weekly totals), the weekly radar review and theme suggestions (8 weeks), Member of the Week shortlists (8 weeks), the moderation log (90 days) and short-lived caches. In the moderation center: the moderation queue and test-mode records (30 days), repeated text fingerprints (about 2 hours across accounts, 2 days per account), the author history summary (1 hour), repeated link fingerprints (30 days), storm mode signals (about 15 minutes), recurring topic titles (7 days) and conversation cleanup records (8 days). Strikes are kept as history. Observation and trusted list entries end at the chosen date or when a moderator removes them; dismissed trusted suggestions are remembered for 90 days. Participation days have no automatic expiry, like the other member records, so that achievements that repeat every year keep working.</p>
+    <div class="group-label" id="choices">Your choices</div>
+    <div class="block">
+      <p>At any time, members can:</p>
+      <ul class="list">
+        <li>Stop using the rank flair and/or leave the community features (ranking, missions, streak, achievements) at any time in the app's Options tab.</li>
+        <li>Make your profile private.</li>
+        <li>In Options &gt; My data, delete the data the app holds about you (see <a href="#deleting">Deleting data</a> below).</li>
+      </ul>
+    </div>
 
-  <p><strong>Deleting data:</strong></p>
-  <ul>
-    <li>Members can delete the data the app holds about them at any time in the app's Options tab, under "My data". The deletion is permanent. It removes the member's profile, bonus karma, thanks given, counters, achievements, trophies, streak, customization, activity history, participation days, mission progress, duel history and votes, weekly question and Sunday Meme counts, poll answers, timed quiz start times, votes, suggestion slots and prizes won in polls (the member's username is also removed from the options they suggested), the opinion compass, poll numbers and poll history, ideas the member sent, ranking position and Radar preferences (including hidden posts, thumbs up or down and the marks used to count a comment after opening a post through the radar), and resets the rank shown on the member's flair. The member can also choose to leave the community features at the same time.</li>
-    <li>When a post or comment is deleted on Reddit, the app deletes the related content it had kept (such as radar copies and examples).</li>
-    <li>When a Reddit account is deleted, banned or suspended (the app cannot tell these cases apart), the member is hidden from rankings and profiles and, if the account is still not found after 30 consecutive days, the app erases the data it holds about that member. If the account is found again, the count starts over.</li>
-    <li>Not deleted: moderation strikes, observation and trusted list entries, moderator notes, moderation log entries and moderation queue and test-mode records (kept as a moderation record; the log expires after 90 days and the queue and test-mode records after 30 days), and the totals that other members received in duels and thanks and the poll totals, which do not identify who voted or thanked. The text of an option a member suggested in a collaborative poll stays in the poll without the username, and a poll result comment the app already posted on Reddit is not edited. Weekly question prize records expire on their own after 120 days. Participation radar results are only totals per post and per week, without usernames, and expire on their own. Short-lived moderation data (repeated text fingerprints, the author history summary and storm mode signals) expires on its own within 2 days, and conversation cleanup records within 8 days. Examples chosen by moderators for the AI review contain no usernames and stay until a moderator deletes them. Text already sent to Google Gemini for analysis cannot be deleted by the app; it contains no usernames. Posts and comments on Reddit itself are not removed by this deletion; members delete them on Reddit.</li>
-  </ul>
+    <div class="group-label" id="third-party">Third-party sharing</div>
+    <div class="block">
+      <div class="vendor">
+        <div class="vendor-head"><strong>Google Gemini</strong> <span class="muted">(Google LLC)</span></div>
+        <p>Receives, for each feature:</p>
+        <ul class="list">
+          <li><strong>Post and comment review:</strong> the text of analyzed posts and comments together with the subreddit rules, the moderators' notes and examples and, for recurring topics, the titles of recent posts; for comments, the title of the post as context.</li>
+          <li><strong>Participation radar:</strong> the text of some recent posts and short excerpts of a few replies and, once a week, the radar's numbers.</li>
+          <li><strong>Theme suggestions:</strong> the titles of the week's posts and the weekly questions and duels already used.</li>
+          <li><strong>Member of the Week:</strong> short excerpts of tied members' comments or, when a moderator asks for a draft of the reason, up to 3 comments of the chosen member.</li>
+        </ul>
+        <p class="callout">No usernames are sent. Subject to Google's privacy policy.</p>
+      </div>
+    </div>
 
-  <p><strong>Contact:</strong> questions about this policy can be sent via Modmail to r/ifood moderation.</p>
+    <div class="group-label" id="retention">Retention</div>
+    <div class="block">
+      <p>Records that only matter for a limited window expire automatically. Records about members stay while the app is installed on the subreddit and the account exists, until the member deletes them or the account is deleted as described in <a href="#deleting">Deleting data</a>.</p>
+      <div class="ret-group">
+        <div class="ret-title">No automatic expiry</div>
+        <div class="ret-row"><div class="ret-what">Records about members: bonus karma, counters, achievements, trophies, mission progress, duel history, poll answers, the member's settings and similar records</div><div class="ret-when">While the app is installed and the account exists, until the member deletes them or the account is deleted</div></div>
+        <div class="ret-row"><div class="ret-what">Team event records</div><div class="ret-when">Like the other member records</div></div>
+        <div class="ret-row"><div class="ret-what">Participation days</div><div class="ret-when">Like the other member records, so that achievements that repeat every year keep working</div></div>
+        <div class="ret-row"><div class="ret-what">Strikes</div><div class="ret-when">Kept as history</div></div>
+      </div>
+      <div class="ret-group">
+        <div class="ret-title">Community features</div>
+        <div class="ret-row"><div class="ret-what">Hidden posts, thumbs up or down and posts opened through the radar</div><div class="ret-when">About 4 days per post</div></div>
+        <div class="ret-row"><div class="ret-what">Radar topic counters</div><div class="ret-when">Stop weighing after about 60 days; the oldest weeks are deleted as new activity is recorded</div></div>
+        <div class="ret-row"><div class="ret-what">Daily karma snapshots used to show recent progress</div><div class="ret-when">About 45 days (only the latest 35 are used)</div></div>
+        <div class="ret-row"><div class="ret-what">List of recent activity</div><div class="ret-when">35 days</div></div>
+        <div class="ret-row"><div class="ret-what">Poll participation marks, poll answer times and weekly question prize records</div><div class="ret-when">120 days</div></div>
+        <div class="ret-row"><div class="ret-what">Opinion compass weeks</div><div class="ret-when">5 weeks</div></div>
+        <div class="ret-row"><div class="ret-what">Poll history</div><div class="ret-when">30 days</div></div>
+        <div class="ret-row"><div class="ret-what">Flair group per week used for team event goals</div><div class="ret-when">400 days</div></div>
+        <div class="ret-row"><div class="ret-what">Prize items won in duels and team events</div><div class="ret-when">60 days</div></div>
+        <div class="ret-row"><div class="ret-what">Return date after a member deletes their data</div><div class="ret-when">Deletes itself on that date</div></div>
+        <div class="ret-row"><div class="ret-what">Members whose flair rank must be applied again after a change in Options</div><div class="ret-when">Minutes</div></div>
+        <div class="ret-row"><div class="ret-what">Short-lived caches</div><div class="ret-when">Short periods</div></div>
+      </div>
+      <div class="ret-group">
+        <div class="ret-title">Participation radar and moderator areas</div>
+        <div class="ret-row"><div class="ret-what">Participation radar copies of posts and replies</div><div class="ret-when">3 to 4 days</div></div>
+        <div class="ret-row"><div class="ret-what">Radar examples corrected by moderators</div><div class="ret-when">30 days</div></div>
+        <div class="ret-row"><div class="ret-what">Participation radar results</div><div class="ret-when">30 days per post, 13 weeks as weekly totals</div></div>
+        <div class="ret-row"><div class="ret-what">Weekly radar review and theme suggestions</div><div class="ret-when">8 weeks</div></div>
+        <div class="ret-row"><div class="ret-what">Member of the Week shortlists</div><div class="ret-when">8 weeks</div></div>
+        <div class="ret-row"><div class="ret-what">Moderation log</div><div class="ret-when">90 days</div></div>
+      </div>
+      <div class="ret-group">
+        <div class="ret-title">Moderation center</div>
+        <div class="ret-row"><div class="ret-what">Moderation queue and test-mode records</div><div class="ret-when">30 days</div></div>
+        <div class="ret-row"><div class="ret-what">Repeated text fingerprints</div><div class="ret-when">About 2 hours across accounts, 2 days per account</div></div>
+        <div class="ret-row"><div class="ret-what">Author history summary</div><div class="ret-when">1 hour</div></div>
+        <div class="ret-row"><div class="ret-what">Repeated link fingerprints</div><div class="ret-when">30 days</div></div>
+        <div class="ret-row"><div class="ret-what">Storm mode signals</div><div class="ret-when">About 15 minutes</div></div>
+        <div class="ret-row"><div class="ret-what">Recurring topic titles</div><div class="ret-when">7 days</div></div>
+        <div class="ret-row"><div class="ret-what">Conversation cleanup records</div><div class="ret-when">8 days</div></div>
+        <div class="ret-row"><div class="ret-what">Observation and trusted list entries</div><div class="ret-when">Until the chosen date or until a moderator removes them</div></div>
+        <div class="ret-row"><div class="ret-what">Dismissed trusted suggestions</div><div class="ret-when">90 days</div></div>
+      </div>
+    </div>
+
+    <div class="group-label" id="deleting">Deleting data</div>
+    <div class="block">
+      <ul class="list">
+        <li>Members can delete the data the app holds about them at any time in the app's Options tab, under "My data". The deletion is permanent. It removes the member's profile, bonus karma, thanks given, counters, achievements, trophies, streak, customization, activity history, participation days, mission progress, duel history and votes, weekly question and Sunday Meme counts, poll answers, timed quiz start times, votes, suggestion slots and prizes won in polls (the member's username is also removed from the options they suggested), the opinion compass, poll numbers and poll history, ideas the member sent, team event records (team, counted activities, support given and prize marks) and the flair group kept per week, prize items won in duels and team events, ranking position and Radar preferences (including hidden posts, thumbs up or down and the marks used to count a comment after opening a post through the radar), and resets the rank shown on the member's flair. The member can also choose to leave the community features at the same time. In any case, after deleting, the member stays out of the community features, including votes in weekly duels and polls, for 7 days, or until the end of an event they took part in that is still open, up to 14 days; during that period the app keeps only the return date.</li>
+        <li>When a post or comment is deleted on Reddit, the app deletes the related content it had kept (such as radar copies and examples).</li>
+        <li>When a Reddit account is deleted, banned or suspended (the app cannot tell these cases apart), the member is hidden from rankings and profiles and, if the account is still not found after 30 consecutive days, the app erases the data it holds about that member. If the account is found again, the count starts over.</li>
+        <li>Not deleted: moderation strikes, observation and trusted list entries, moderator notes, moderation log entries and moderation queue and test-mode records (kept as a moderation record; the log expires after 90 days and the queue and test-mode records after 30 days), and the totals that other members received in duels and thanks, the poll totals and the team totals of team events, which do not identify who voted, thanked or took part. The text of an option a member suggested in a collaborative poll stays in the poll without the username, and a poll result comment the app already posted on Reddit is not edited. Weekly question prize records expire on their own after 120 days. Participation radar results are only totals per post and per week, without usernames, and expire on their own. Short-lived moderation data (repeated text fingerprints, the author history summary and storm mode signals) expires on its own within 2 days, and conversation cleanup records within 8 days. Examples chosen by moderators for the AI review contain no usernames and stay until a moderator deletes them. Text already sent to Google Gemini for analysis cannot be deleted by the app; it contains no usernames. Posts and comments on Reddit itself are not removed by this deletion; members delete them on Reddit.</li>
+      </ul>
+    </div>
+
+    <div class="group-label" id="contact">Contact</div>
+    <div class="block">
+      <p>Questions about this policy can be sent via Modmail to r/ifood moderation.</p>
+    </div>
+    <a class="top" href="#top">↑ Back to top</a>
+  </section>
+
+  <footer>iFoodBOT · r/ifood · Last updated: December 2026</footer>
 </div>
 </body>
 </html>
